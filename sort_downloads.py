@@ -23,11 +23,20 @@ def create_dir(path):
     return path_full
 
 def copy_file(source, output):
-    if Path(output).exists():
-        print("the file already exists")
+    p_o = Path(output)
+    if p_o.exists():
+        p_o_stm = p_o.stat().st_mtime
+        p_e_stm = Path(source).stat().st_mtime
+        if (p_o_stm > p_e_stm):
+            print(source ," should be del \n")
+            os.remove(source)
+        else:
+            print(source ," should be moved \n")
+            os.remove(output)
+            shutil.move(source, output)
     else:
-        shutil.move(source, output)
-        print("File copied")
+         shutil.move(source, output)
+         print("File copied")
 
 def main():
     is_seen = {}
